@@ -8,8 +8,6 @@ document.querySelectorAll('[data-wa]').forEach(a => {
 });
 // contact details
 document.querySelectorAll('.wad').forEach(e => e.textContent = C.whatsappDisplay);
-document.querySelectorAll('.offd').forEach(e => e.textContent = C.officeDisplay);
-document.querySelectorAll('.callr,#callbtn').forEach(a => a.href = 'tel:' + C.office);
 document.querySelectorAll('.igl').forEach(a => { a.href = C.instagram; a.textContent = 'Instagram: ' + C.instagramHandle; });
 // Team Clutches Instagram (set in config.js -> clutchesInstagram)
 const cl = document.getElementById('clutches');
