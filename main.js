@@ -92,3 +92,10 @@ if (form) {
   });
   document.getElementById('sizelink').onclick = () => document.getElementById('sizechart').scrollIntoView({ behavior: 'smooth' });
 }
+
+// autoplay videos (muted) only while on screen
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { v.muted = true; const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause();
+}), { threshold: .5 });
+document.querySelectorAll('.vids video').forEach(v => vio.observe(v));
