@@ -121,6 +121,12 @@ nav img{height:30px;width:auto}
 .doc h2{font-size:1.5rem;margin:44px 0 14px;color:var(--red)}
 .doc ul{padding-left:22px;color:var(--mut)}
 .doc li{margin:10px 0}
+.desc{border:1px solid var(--line);background:var(--bg2);border-radius:var(--r);padding:20px 22px;margin-bottom:6px}
+.desc h3{font-size:1rem;margin-bottom:10px;color:var(--red)}
+.desc p{color:var(--mut);font-size:.92rem;margin-bottom:12px}
+.desc ul{list-style:none;font-size:.92rem}
+.desc li{padding:7px 0;border-top:1px solid var(--line);color:var(--mut)}
+.desc li b{color:var(--fg);display:inline-block;min-width:70px}
 .policy-note{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.82rem;color:var(--mut)}
 .policy-note a{color:var(--red)}
 
