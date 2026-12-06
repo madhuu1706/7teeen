@@ -27,8 +27,20 @@ nav img{height:30px;width:auto}
 /* hero */
 .hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;position:relative;overflow:hidden;
  background:radial-gradient(ellipse at 80% 40%,rgba(255,42,31,.28),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(255,42,31,.12),transparent 50%)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
-.hero h1{font-size:clamp(2.8rem,8vw,6.2rem);margin-bottom:24px}
+.hero-bg{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:10px;opacity:.38;z-index:0}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.85),rgba(10,10,10,.35) 60%,rgba(10,10,10,.7)),linear-gradient(transparent 60%,var(--bg))}
+.row{overflow:hidden;min-height:0}
+.track{display:flex;width:max-content;height:100%;animation:mq 70s linear infinite}
+.track.rev{animation-direction:reverse}
+.track img{height:100%;width:auto;margin-right:10px;border-radius:10px;flex:none}
+.hero .heroin{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"copy img" "cta img";gap:0 50px;align-items:center;align-content:center}
+.heroin .copy{grid-area:copy}.heroin .hero-img{grid-area:img}.heroin .cta{grid-area:cta;align-self:start}
+.hero h1{font-size:clamp(2.2rem,8vw,6.2rem);margin-bottom:24px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.carousel{overflow:hidden;margin-top:40px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.carousel .track{height:340px;animation-duration:60s}
+.carousel:hover .track{animation-play-state:paused}
+.carousel img{cursor:zoom-in}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
 .hero h1 span{color:var(--red)}
 .hero p{color:var(--mut);font-size:1.15rem;max-width:520px;margin-bottom:34px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
@@ -102,7 +114,7 @@ nav img{height:30px;width:auto}
 .foot h4{color:#fff;margin-bottom:12px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
 .foot a{display:block;margin:6px 0}
 .foot a:hover{color:var(--red)}
-.copy{width:100%;border-top:1px solid var(--line);padding-top:20px;font-size:.8rem}
+.fcopy{width:100%;border-top:1px solid var(--line);padding-top:20px;font-size:.8rem}
 .doc{padding:130px 0 0}
 .doc .wrap{max-width:780px}
 .doc h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:16px}
@@ -182,8 +194,15 @@ th{color:var(--red);font-size:.8rem;letter-spacing:.14em;text-transform:uppercas
  .links{position:fixed;top:68px;left:0;right:0;background:#0a0a0a;flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--line);display:none}
  .links.open{display:flex}
  .burger{display:block}
- .hero .wrap,.about,.map,.pdp .wrap{grid-template-columns:1fr}
- .hero-img{transform:none}
+ .hero{min-height:auto;padding:96px 0 40px;align-items:flex-start}
+ .hero .heroin{grid-template-columns:1fr;grid-template-areas:"copy" "img" "cta";gap:0}
+ .heroin .copy p{display:none}
+ .heroin .copy h1{margin-bottom:16px}
+ .hero-img{transform:none;margin-bottom:18px}
+ .hero-img img{max-height:44vh;object-fit:cover;width:100%}
+ .hero-bg{opacity:.45}
+ .about,.map,.pdp .wrap{grid-template-columns:1fr}
+ .carousel .track{height:260px}
  .stats{grid-template-columns:1fr 1fr}
  .grid3,.grid3.four,.teams{grid-template-columns:1fr}
  .masonry,.reviews{columns:2}

@@ -3,7 +3,7 @@ const waLink = (text) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(
 
 // generic WhatsApp links
 document.querySelectorAll('[data-wa]').forEach(a => {
-  a.href = waLink(a.dataset.msg || "Hi 7Teen, I'd like to know more about your merchandise.");
+  a.href = waLink(a.dataset.msg || "Hi 7Teeen, I'd like to know more about your merchandise.");
   a.target = '_blank'; a.rel = 'noopener';
 });
 // contact details
@@ -39,14 +39,13 @@ const fill = (id, prefix, n, alt) => {
     el.appendChild(im);
   }
 };
-fill('clients', 'clients/c', 14, '7Teen client order');
-fill('reviews-grid', 'reviews/r', 15, '7Teen client review');
+fill('reviews-grid', 'reviews/r', 16, '7Teeen client review');
 
 // lightbox
 const lb = document.getElementById('lb');
 if (lb) {
   document.addEventListener('click', e => {
-    if (e.target.matches('.masonry img,.reviews img,[data-zoom]')) {
+    if (e.target.matches('.carousel img,.reviews img,[data-zoom]')) {
       lb.querySelector('img').src = e.target.src; lb.classList.add('on');
     } else if (lb.contains(e.target)) lb.classList.remove('on');
   });
@@ -77,7 +76,7 @@ if (form) {
     if (!size()) { err.textContent = 'Please choose a size.'; return; }
     const air = del() === 'air';
     const msg = [
-      `Hi 7Teen! I'd like to order:`, ``,
+      `Hi 7Teeen! I'd like to order:`, ``,
       `*${P.name}*`,
       `Size: ${size()}${sx() ? ' (+' + fmt(sx()) + ' per piece)' : ''}`,
       `Quantity: ${qty}`,
